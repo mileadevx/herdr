@@ -11,7 +11,7 @@ concurrency:
 jobs:
   check-contributor:
     if: github.repository == 'herdrdev/herdr'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       issues: write
